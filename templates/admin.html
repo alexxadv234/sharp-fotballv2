@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🛠️ Admin Panel</h1>
+
+        {% if message %}
+            <div class="message">{{ message }}</div>
+        {% endif %}
+
+        {% if not session.get('admin') %}
+            <!-- Login Form -->
+            <form method="POST">
+                <div class="form-group">
+                    <label>Utilizator</label>
+                    <input type="text" name="username" placeholder="Username">
+                </div>
+                <div class="form-group">
+                    <label>Parolă</label>
+                    <input type="password" name="password" placeholder="Parolă">
+                </div>
+                <button type="submit">Login</button>
+            </form>
+        {% else %}
+            <!-- Licenses Table -->
+            <h2>Licențe active</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Cheie</th>
+                        <th>Status</th>
+                        <th>Acțiuni</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for key, active in licenses.items() %}
+                    <tr>
+                        <td>{{ key }}</td>
+                        <td>{{ "Activă" if active else "Inactivă" }}</td>
+                        <td>
+						    <form method="POST" style="display:inline;">
+						        <button type="submit" name="delete_key" value="{{ key }}" class="btn-red">Șterge</button>
+						    </form>
+					    </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <h3>Creare licență nouă</h3>
+            <form method="POST">
+                <button type="submit" name="create_license" class="btn-green">+ Creează licență</button>
+            </form>
+        {% endif %}
+    </div>
+</body>
+</html>

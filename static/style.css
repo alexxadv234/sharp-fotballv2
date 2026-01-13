@@ -1,0 +1,172 @@
+/* =====================================
+   GENERAL
+===================================== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1abc9c, #3498db);
+    color: #fff;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* =====================================
+   CONTAINER
+===================================== */
+.container {
+    background-color: rgba(0, 0, 0, 0.65);
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.5);
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+}
+
+/* =====================================
+   HEADINGS
+===================================== */
+h1 {
+    margin-bottom: 25px;
+    font-size: 28px;
+}
+
+/* =====================================
+   FORMS
+===================================== */
+input[type="text"],
+input[type="number"],
+input[type="password"] {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+    background: #2ecc71;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #27ae60;
+}
+
+/* =====================================
+   ERRORS & MESSAGES
+===================================== */
+.error {
+    background-color: #e74c3c;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.success {
+    background-color: #27ae60;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+/* =====================================
+   TABLES (pentru admin licențe)
+===================================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    text-align: left;
+}
+
+th {
+    background-color: rgba(255,255,255,0.1);
+}
+
+/* =====================================
+   BUTTONS INLINE (admin)
+===================================== */
+.inline-btn {
+    padding: 5px 12px;
+    font-size: 14px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    margin-left: 5px;
+    transition: 0.3s;
+}
+
+.inline-btn.create {
+    background-color: #3498db;
+    color: #fff;
+}
+
+.inline-btn.create:hover {
+    background-color: #2980b9;
+}
+
+.inline-btn.delete {
+    background-color: #e74c3c;
+    color: #fff;
+}
+
+.inline-btn.delete:hover {
+    background-color: #c0392b;
+}
+
+/* =====================================
+   RESULTS (index)
+===================================== */
+.result {
+    background-color: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+    text-align: left;
+}
+
+.result h2 {
+    margin-top: 0;
+}
+
+.result p {
+    margin: 5px 0;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+@media (max-width: 600px) {
+    .container {
+        padding: 25px 20px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    button, input[type="text"], input[type="number"], input[type="password"] {
+        font-size: 14px;
+        padding: 10px;
+    }
+}

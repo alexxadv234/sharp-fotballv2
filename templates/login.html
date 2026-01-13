@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Sharp Football – Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="login-container">
+        <h1>🔐 Sharp Football Login</h1>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form method="post" class="login-form">
+            <input name="license_key" placeholder="SHARP-XXXX-XXXX-XXXX" required>
+            <button type="submit">ACTIVATE</button>
+        </form>
+    </div>
+</body>
+</html>

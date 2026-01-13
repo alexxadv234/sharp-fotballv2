@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Sharp Football – Analiza Meci</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+
+        <h1>⚡ Sharp Football</h1>
+
+        <!-- Formular Analiză Meci -->
+        <div class="form-container">
+            <h2>Analizează un meci</h2>
+            <form method="POST">
+                <div class="form-group">
+                    <label>Gazde:</label>
+                    <input type="text" name="home" placeholder="Ex: Al Orubah" required>
+                </div>
+                <div class="form-group">
+                    <label>Oaspeți:</label>
+                    <input type="text" name="away" placeholder="Ex: Jeddah" required>
+                </div>
+
+                <h3>Ultimele 5 meciuri (marcate / primite)</h3>
+                {% for i in range(5) %}
+                    <div class="form-group-inline">
+                        <label>{{ i+1 }} Gazde:</label>
+                        <input type="text" name="h{{ i }}" placeholder="Ex: 1 0" required>
+                        <label>{{ i+1 }} Oaspeți:</label>
+                        <input type="text" name="a{{ i }}" placeholder="Ex: 0 1" required>
+                    </div>
+                {% endfor %}
+
+                <h3>Cote</h3>
+                <div class="form-group-inline">
+                    <label>BTTS:</label><input type="text" name="btts" required>
+                    <label>Over 2.5:</label><input type="text" name="over25" required>
+                    <label>Under 2.5:</label><input type="text" name="under25" required>
+                    <label>Over 1.5:</label><input type="text" name="over15" required>
+                </div>
+                <div class="form-group-inline">
+                    <label>Gazde marchează:</label><input type="text" name="home_score" required>
+                    <label>Oaspeți marchează:</label><input type="text" name="away_score" required>
+                    <label>Gol în prima repriză:</label><input type="text" name="ht_goal" required>
+                </div>
+
+                <button type="submit" class="btn-green">Analizează</button>
+            </form>
+        </div>
+
+        <!-- Rezultate Analiză -->
+        {% if result %}
+            <div class="result-container">
+                <h2>🎯 Rezultate Analiză</h2>
+                <p><strong>Meci:</strong> {{ result.get('home','?') }} vs {{ result.get('away','?') }}</p>
+                <p><strong>xG:</strong> {{ result.get('hxg',0)|round(2) }} – {{ result.get('axg',0)|round(2) }}</p>
+
+                {% if result.get('message') %}
+                    <p>❌ {{ result['message'] }}</p>
+                {% elif result.get('best') %}
+                    <p><strong>Pariu recomandat:</strong> {{ result['best']['name'] }}</p>
+                    <p><strong>Probabilitate:</strong> {{ (result['best']['p']*100)|round(1) }}%</p>
+                    <p><strong>Cotă:</strong> {{ result['best']['o'] }}</p>
+                    <p><strong>Edge:</strong> {{ (result['best']['edge']*100)|round(1) }}%</p>
+                    <p><strong>Miză recomandată:</strong> {{ result['best']['stake']|round(2) }} lei</p>
+                {% endif %}
+            </div>
+            {% endif %}
+
+    </div>
+</body>
+</html>
