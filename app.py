@@ -5,7 +5,7 @@ from flask import Flask, render_template, request, redirect, session
 from scipy.stats import poisson
 
 app = Flask(__name__)
-app.secret_key = "supersecretkey"  # schimbă cu ceva random pentru securitate
+app.secret_key = "SuperSuper2026!"  # schimbă cu ceva random pentru securitate
 
 # =================== CONFIG ===================
 BANKROLL = 100
@@ -22,8 +22,8 @@ MARKET_POWER = {
 }
 
 LICENSE_FILE = "licenses.json"
-ADMIN_USER = "admin"
-ADMIN_PASS = "1234"
+ADMIN_USER = "svyboss"
+ADMIN_PASS = "alexboss234"
 
 # =================== LICENSE HELPERS ===================
 def load_licenses():
