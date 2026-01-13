@@ -200,7 +200,7 @@ def admin():
         # Creare licență
         if "create_license" in request.form:
             import random
-            new_key = ''.join(random.choices('0123456789abcdef', k=24))
+            new_key = ''.join(random.choices('ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghijklmnopqrstuvwxyz', k=24))
             licenses[new_key] = True
             save_licenses(licenses)
             message = f"Licență creată: {new_key}"
